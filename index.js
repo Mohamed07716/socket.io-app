@@ -6,18 +6,21 @@ const { Server } = require("socket.io");
 const server = http.createServer(app);
 require("dotenv").config();
 const port = process.env.PORT;
-const cors = require("cors");
-const io = new Server(server, {
-  cors: {
-    origin: "https://mohamed07716.github.io/frontend-socket-app/",
-  },
+// const cors = require("cors");
+const io = new Server(
+  server,
+  //   {
+  //   cors: {
+  //     origin: "https://mohamed07716.github.io/frontend-socket-app/",
+  //   },
+  // }
+);
+
+// app.use(cors());
+
+app.get("/", (req, res) => {
+  res.sendFile(join(__dirname, "index.html"));
 });
-
-app.use(cors());
-
-// app.get("/", (req, res) => {
-//   res.sendFile(join(__dirname, "index.html"));
-// });
 
 io.on("connection", (socket) => {
   console.log("A User Connected");
