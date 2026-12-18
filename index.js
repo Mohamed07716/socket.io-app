@@ -6,17 +6,14 @@ const { Server } = require("socket.io");
 const server = http.createServer(app);
 require("dotenv").config();
 const port = process.env.PORT;
-// const cors = require("cors");
-const io = new Server(
-  server,
-  //     {
-  //   cors: {
-  //     origin: "http://localhost:8080",
-  //   },
-  // }
-);
+const cors = require("cors");
+const io = new Server(server, {
+  cors: {
+    origin: "https://socket-io-app.vercel.app/",
+  },
+});
 
-// app.use(cors());
+app.use(cors());
 
 app.get("/", (req, res) => {
   res.sendFile(join(__dirname, "index.html"));
