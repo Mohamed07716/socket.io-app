@@ -9,7 +9,7 @@ const port = process.env.PORT;
 const cors = require("cors");
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5500",
+    origin: "https://mohamed07716.github.io/frontend-socket-app",
   },
 });
 
