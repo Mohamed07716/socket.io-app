@@ -9,15 +9,15 @@ const port = process.env.PORT;
 const cors = require("cors");
 const io = new Server(server, {
   cors: {
-    origin: "https://socket-io-app.vercel.app",
+    origin: "http://localhost:5500",
   },
 });
 
 app.use(cors());
 
-app.get("/", (req, res) => {
-  res.sendFile(join(__dirname, "index.html"));
-});
+// app.get("/", (req, res) => {
+//   res.sendFile(join(__dirname, "index.html"));
+// });
 
 io.on("connection", (socket) => {
   console.log("A User Connected");
