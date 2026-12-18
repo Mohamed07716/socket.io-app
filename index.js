@@ -9,7 +9,7 @@ const port = process.env.PORT;
 const cors = require("cors");
 const io = new Server(server, {
   cors: {
-    origin: "https://socket-io-app.vercel.app/",
+    origin: "https://socket-io-app.vercel.app",
   },
 });
 
